@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at center, #5b195c 0%, #3a0b3f 100%);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sparkle effect background */
+        .sparkle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: twinkle 3s infinite ease-in-out alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.1; transform: scale(0.8); }
+            100% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            font-family: 'Caveat', cursive;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.5rem; }
+
+        .pratiksha-font {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.9rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(255, 179, 198, 0.4);
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .btn-pink {
+            background: linear-gradient(90deg, #ff4e88, #ff7eb3);
+            border: none;
+            box-shadow: 0 4px 15px rgba(255, 78, 136, 0.4);
+        }
+
+        .btn-pink:hover {
+            background: linear-gradient(90deg, #ff7eb3, #ff4e88);
+        }
+
+        /* Warning Alert Box */
+        .alert-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 30px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 100%;
+        }
+
+        /* Screen 1 */
+        .gif-container {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Screen 2: Progress */
+        .progress-container {
+            width: 100%;
+            height: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4e88, #ff7eb3);
+            border-radius: 10px;
+            transition: width 0.1s linear;
+	    text-shadow: 0 2px 10px rgba(255, 179, 198, 0.4);
+        }
+
+        .percentage-text {
+            font-family: 'Caveat', cursive;
+            font-size: 4rem;
+            margin-top: 10px;
+            text-shadow: 0 2px 10px rgba(255, 179, 198, 0.4);
+        }
+
+        /* Screen 3: Reveals */
+        .reveal-btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reveal-btn.opened {
+            background: rgba(255, 255, 255, 0.2);
+            cursor: default;
+        }
+
+        #see-more-btn {
+            display: none;
+            margin-top: 20px;
+        }
+
+        /* Screen 4: Envelope & Note */
+        .envelope {
+            font-size: 6rem;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin: 20px 0;
+        }
+        .envelope:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tap-text {
+            font-size: 1.1rem;
+            color: #ffb3c6;
+            margin-bottom: 20px;
+        }
+
+        .note-card {
+            display: none;
+            background: #fffdf5;
+            color: #4a4a4a;
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            animation: zoomIn 0.5s ease-out;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .note-card img, .note-card .cat-emoji {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .note-card p {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            line-height: 1.4;
+        }
+	.cry-gif{
+    		width: 140px;
+    		height: 140px;
+    		object-fit: cover;
+    		border-radius: 20px;
+    		margin-bottom: 18px;
+    		box-shadow: 0 0 25px rgba(255,255,255,0.25);
+	}
+	.flex-container {
+    display: flex;
+    flex-direction: row; /* This is the default, but good to know */
+    align-items: center; /* Vertically centers the text with the GIF */
+    justify-content: flex-start; /* Aligns items to the left */
+    gap: 1px; /* Adds perfect spacing between the GIF and the text */
+}
+
+
+    </style>
+</head>
+<body>
+
+    <script>
+        for(let i=0; i<20; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.width = Math.random() * 4 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+        }
+    </script>
+
+    <div id="screen1" class="screen active">
+        <div class="flex-container">
+        <div>
+        	<img src="https://media.tenor.com/GGee8RCwOIIAAAAj/hi-waving.gif">
+    	</div>
+	<div class="gif-container">💕❤️💖</div>
+        </div>
+        <h1><span class="pratiksha-font">Hey Pratiksha, cutiepie</span></h1>
+        <p style="color: #ffb3c6; font-size: 0.9rem;">Do you even know how cute you are?</p>
+        <button class="btn btn-pink" onclick="goToScreen(2)">Let's check 🤗😲</button>
+    </div>
+
+    <div id="screen2" class="screen">
+        
+        <div id="progress-section" style="width: 100%;">
+            <p id="measuring-text" style="font-size: 1.2rem; margin-bottom: 20px; transition: opacity 0.3s;">Measuring your cuteness... ⌛</p>
+            <div class="percentage-text" id="percentage">0%</div>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <div id="warning-section" style="display: none; animation: fadeIn 0.5s;">
+            <p style="font-size: 1.0rem; color: #ffb3c6; text-shadow: 0 2px 10px rgba(255, 179, 198, 0.4);"><b>⚠️ WARNING: TOO CUTE TO HANDLE</b></p>
+            <button class="btn btn-pink" onclick="goToScreen(3)">Continue ➔</button>
+        </div>
+
+    </div>
+
+    <div id="screen3" class="screen">
+        <h2>Tap each one to reveal 💖</h2>
+        
+        <div class="reveal-btn" onclick="revealText(this, 'I didn\'t listen to you and messed up... and I\'m really sorry for that.')">❤️</div>
+        <div class="reveal-btn" onclick="revealText(this, 'I can\'t undo what happened... but I genuinely promise I\'ll be better for you.')">❤️</div>
+        <div class="reveal-btn" onclick="revealText(this, 'Please forgive me... You mean so much to me.')">❤️</div>
+
+        <button id="see-more-btn" class="btn btn-pink" onclick="goToScreen(4)">See more ➔</button>
+    </div>
+
+    <div id="screen4" class="screen">
+        <h2>A little note for you</h2>
+        <div id="envelope-container">
+            <div class="envelope" onclick="openNote()">💌</div>
+            <div class="tap-text">Tap to open</div>
+        </div>
+
+        <div id="note-card" class="note-card">
+            <img 
+        class="cry-gif"
+        src="https://media1.tenor.com/m/_PcaRbObCHkAAAAd/peach-peachcry.gif"
+    /><div>
+        <img src="https://media1.tenor.com/m/aKIuN0QGKXIAAAAC/jeep-jeepman-pack-mm.gif" style="max-width: 80px; height: auto;">
+    </div>
+            <p>I'm really sorry, my love. I accidentally upset the most precious and adorable person in my life — you. 🥺</p>
+            <br>
+            <p>Please forgive me that I hurt you and didn't understand your side. I promise I didn't mean to and you are special to me. 🥺💕</p>
+        </div>
+    </div>
+
+    <script>
+        // Screen Navigation
+        function goToScreen(screenNumber) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + screenNumber).classList.add('active');
+
+            if (screenNumber === 2) {
+                startProgressOnSamePage();
+            }
+        }
+
+        // Start Progress, then show Warning
+        function startProgressOnSamePage() {
+            let progress = 0;
+            let bar = document.getElementById('progress-bar');
+            let text = document.getElementById('percentage');
+            const measuringText = document.getElementById('measuring-text');
+            
+            // Reset text visibility in case of replay
+            measuringText.style.opacity = '1';
+            
+            let interval = setInterval(() => {
+                progress += 2;
+                
+                // Visual bar stops at 100% width, text goes to 120%
+                bar.style.width = Math.min(progress, 100) + '%';
+                text.innerText = progress + '%';
+
+                if (progress >= 200) {
+                    clearInterval(interval);
+
+                    measuringText.style.opacity = '0';
+                    
+                    // Wait a second at 120%, then swap to the warning message
+                    setTimeout(() => {
+                        document.getElementById('progress-section').style.display = 'block';
+                        document.getElementById('warning-section').style.display = 'block';
+                    }, 800); 
+                }
+            }, 30); 
+        }
+
+        // Reveal Logic (Screen 3)
+        let revealedCount = 0;
+        function revealText(element, text) {
+            if (!element.classList.contains('opened')) {
+                element.classList.add('opened');
+                element.innerHTML = text;
+                revealedCount++;
+
+                if (revealedCount === 3) {
+                    document.getElementById('see-more-btn').style.display = 'inline-block';
+                    document.getElementById('see-more-btn').style.animation = 'fadeIn 0.5s';
+                }
+            }
+        }
+
+        // Open Note Logic (Screen 4)
+        function openNote() {
+            document.getElementById('envelope-container').style.display = 'none';
+            document.getElementById('note-card').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('make-own-btn').style.display = 'inline-block';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
