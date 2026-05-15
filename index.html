@@ -310,10 +310,10 @@
             <img 
         class="cry-gif"
         src="https://media1.tenor.com/m/_PcaRbObCHkAAAAd/peach-peachcry.gif"
-    /><p>I'm really sorry, my love. I accidentally upset the most precious and adorable person in my life — you. 🥺</p>
-            <br>
-            <p>Please forgive me that I hurt you and didn't understand your side the way I should have. I genuinely promise I'll be more patient, calm and better for us. 🥺💕</p>
-	<div>
+    /><p id="text1"></p>
+<br>
+<p id="text2"></p>
+	<div id="final-gif" style="display:none;">
         <img src="https://media1.tenor.com/m/aKIuN0QGKXIAAAAC/jeep-jeepman-pack-mm.gif" style="max-width: 50px; height: auto;">
     </div>
         </div>
@@ -376,13 +376,45 @@
             }
         }
 
+	function startTyping() {
+
+    let text1 = "I'm really sorry, my love. I accidentally upset the most precious and adorable person in my life — you. 🥺";
+
+    let text2 = "Please forgive me that I hurt you and didn't understand your side the way I should have. I genuinely promise I'll be more patient, calm and better for us. 🤗💕";
+
+    let i = 0;
+
+    let typing1 = setInterval(() => {
+
+        if(i < text1.length){
+            document.getElementById("text1").innerHTML += text1.charAt(i);
+            i++;
+        } else {
+            clearInterval(typing1);
+
+            let j = 0;
+
+            let typing2 = setInterval(() => {
+
+                if(j < text2.length){
+                    document.getElementById("text2").innerHTML += text2.charAt(j);
+                    j++;
+                } else {
+                    clearInterval(typing2);
+		    document.getElementById("final-gif").style.display = "block";
+                }
+
+            }, 40);
+        }
+
+    }, 40);
+}
+
         // Open Note Logic (Screen 4)
         function openNote() {
             document.getElementById('envelope-container').style.display = 'none';
             document.getElementById('note-card').style.display = 'block';
-            setTimeout(() => {
-                document.getElementById('make-own-btn').style.display = 'inline-block';
-            }, 1000);
+            startTyping();
         }
     </script>
 </body>
